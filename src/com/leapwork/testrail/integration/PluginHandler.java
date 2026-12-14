@@ -244,7 +244,8 @@ public final class PluginHandler {
 		try {
 			try {
 
-				Response response = client.preparePut(uri).setHeader("AccessKey", accesskey).setBody("").execute()
+				Response response = client.preparePut(uri).setHeader("AccessKey", accesskey)
+						.setHeader("X-Leapwork-Client", "TestRail").setBody("").execute()
 						.get();
 				switch (response.getStatusCode()) {
 				case 200:
